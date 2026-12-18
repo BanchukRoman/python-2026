@@ -5,6 +5,16 @@
 # уровень яркости. температуру менять водоснабжения на эконоимию воды
 # класс контроля добавить сутройства на проверку всез девайсов
 import time as t
+
+class BrightnessError(Exception):
+    pass
+
+class BoilError(Exception):
+    pass
+
+class ZeroDeviceError(Exception):
+    pass
+
 class SmartDevice:
     def __init__(self, name, state = False):
         self.name = name
@@ -60,7 +70,7 @@ class Kettle(SmartDevice):
             elif self.volume <= 500:
                 print('Слишком мало воды')
             elif self.water_temperature > 20:
-                print('Воду нельзя кипятить второй раз, замените воду на новую')
+                raise BoilError
         else:
             print('Для начала включите прибор')
 
@@ -96,7 +106,7 @@ class Lamp(SmartDevice):
                 print(f'Выключаю лампу {self.name}')
                 self.state = False
             else:
-                print('Диапазон яркости от 1 до 10')
+                raise BrightnessError
 
 class SmartHome:
     options = {
@@ -123,7 +133,7 @@ class SmartHome:
             del self.devices[device_number]
             self.device_count -= 1
         else:
-            print('\033[31mУ вас нету добавленных девайсов\033[0m')
+            raise ZeroDeviceError
     def get_state(self):
         if self.devices:
             for device in self.devices.values():
@@ -132,7 +142,7 @@ class SmartHome:
                 else:
                     print(f'{device.name} выключен')
         else:
-            print('\033[31mУ вас нету добавленных девайсов\033[0m')
+            raise ZeroDeviceError
 
     def turn_on_or_off_device(self, flag):
         if self.devices:
@@ -145,7 +155,7 @@ class SmartHome:
                     device.state = False
                     print(f'{self.name} выключен')
         else:
-            print('\033[31mУ вас нету добавленных девайсов\033[0m')
+            raise ZeroDeviceError
 
 homes = {}
 home_count = 1
@@ -256,3 +266,9 @@ while True:
         print('\033[31mВведите целочисленное значение ключа опции\033[0m')
     except KeyError:
         print('\033[31mВы ввели несуществующий ключ\033[0m')
+    except BrightnessError as e:
+        print('\033[31mВы ввели несуществующую яркость\033[0m')
+    except BoilError as e:
+        print('\033[31mВоду нельзя кипятить второй раз, замените воду на новую\033[0m')
+    except ZeroDeviceError as e:
+        print('\033[31mУ вас нету добавленных девайсов\033[0m')
