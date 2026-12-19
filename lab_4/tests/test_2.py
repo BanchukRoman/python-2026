@@ -21,3 +21,4 @@ class TestFindCommonElements(unittest.TestCase):
             find_common_elements([1, 1, 2, 2, 3], [2, 2, 2, 1]),
             [1, 2],
         )
+unittest.main()
