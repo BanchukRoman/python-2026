@@ -22,3 +22,4 @@ class TestIsPrime(unittest.TestCase):
             with self.subTest(n=n):
                 self.assertTrue(is_prime(n))
 
+unittest.main()
