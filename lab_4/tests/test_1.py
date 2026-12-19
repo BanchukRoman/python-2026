@@ -17,3 +17,4 @@ class TestCountVowels(unittest.TestCase):
     def test_vowels_only(self):
         self.assertEqual(count_vowels("aeiouAEIOU"), 10)
 
+unittest.main()
